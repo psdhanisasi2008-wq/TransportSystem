@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}TransportFlow - Real-time Transit Analytics{% endblock %}
+
+{% block content %}
+<div class="container" style="padding-top: 4rem; text-align: center;">
+    <h1 style="font-size: 4rem; line-height: 1.1; margin-bottom: 1.5rem;">
+        Master Your Transit <br>
+        <span class="gradient-text">Data & Efficiency</span>
+    </h1>
+    <p style="color: var(--text-muted); font-size: 1.25rem; max-width: 600px; margin: 0 auto 2.5rem;">
+        Analyze passenger flow, identify bottle necks, and optimize routes with our state-of-the-art AI analysis platform.
+    </p>
+    
+    <div style="display: flex; gap: 1rem; justify-content: center; margin-bottom: 4rem;">
+        {% if user.is_authenticated %}
+            <a href="{% url 'index' %}" class="btn btn-primary">Enter Dashboard</a>
+        {% else %}
+            <a href="{% url 'signup' %}" class="btn btn-primary">Start Analyzing for Free</a>
+            <a href="{% url 'login' %}" class="btn btn-outline">Log In</a>
+        {% endif %}
+    </div>
+
+    <!-- Stats Preview / Bento Grid -->
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 4rem;">
+        <div class="glass-card" style="text-align: left;">
+            <div style="color: var(--primary); font-size: 2rem; margin-bottom: 1rem;">📊</div>
+            <h3>Deep Analytics</h3>
+            <p style="color: var(--text-muted); font-size: 0.875rem;">Get granular insights into passenger trends across cities.</p>
+        </div>
+        <div class="glass-card" style="text-align: left;">
+            <div style="color: var(--secondary); font-size: 2rem; margin-bottom: 1rem;">⚡</div>
+            <h3>Real-time Alerts</h3>
+            <p style="color: var(--text-muted); font-size: 0.875rem;">Detect anomalies and peak hours as they happen.</p>
+        </div>
+        <div class="glass-card" style="text-align: left;">
+            <div style="color: var(--accent); font-size: 2rem; margin-bottom: 1rem;">🍃</div>
+            <h3>Eco Efficiency</h3>
+            <p style="color: var(--text-muted); font-size: 0.875rem;">Optimize routes to reduce carbon footprint and wait times.</p>
+        </div>
+    </div>
+
+    <!-- Feature Section -->
+    <div style="margin-top: 8rem; display: flex; align-items: center; gap: 4rem; text-align: left;">
+        <div style="flex: 1;">
+            <h2 class="gradient-text" style="font-size: 2.5rem;">Smart Data Loading</h2>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">
+                Upload your transport datasets in CSV format. Our system automatically cleans, 
+                categorizes, and stores your data in MongoDB for high-performance retrieval.
+            </p>
+            <ul style="list-style: none; color: var(--text-muted); display: grid; gap: 1rem;">
+                <li>✅ Auto-header mapping</li>
+                <li>✅ Real-time validation</li>
+                <li>✅ Massive scale support</li>
+            </ul>
+        </div>
+        <div style="flex: 1; height: 400px; background: var(--surface); border-radius: 2rem; border: 1px solid var(--glass-border); overflow: hidden;">
+            <div style="padding: 2rem; background: var(--glass); border-bottom: 1px solid var(--glass-border); display: flex; gap: 0.5rem;">
+                <div style="width: 12px; height: 12px; border-radius: 50%; background: #ff5f56;"></div>
+                <div style="width: 12px; height: 12px; border-radius: 50%; background: #ffbd2e;"></div>
+                <div style="width: 12px; height: 12px; border-radius: 50%; background: #27c93f;"></div>
+            </div>
+            <div style="padding: 2rem; font-family: monospace; color: var(--text-muted);">
+                <span style="color: var(--primary);">Loading</span> dataset.csv... <br>
+                <span style="color: var(--success);">Success:</span> 1,240 records processed. <br>
+                <span style="color: var(--accent);">City:</span> New York <br>
+                <span style="color: var(--accent);">Routes:</span> M15, Bx1, Q101 <br>
+                <span style="color: var(--text);">Detecting peak hours...</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer style="margin-top: 8rem; padding: 4rem 2rem; background: var(--glass); border-top: 1px solid var(--glass-border); text-align: center;">
+    <p style="color: var(--text-muted);">© 2026 TransportFlow Analytics System. Built for a smarter future.</p>
+</footer>
+{% endblock %}
